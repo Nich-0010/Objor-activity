@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create a Tweet</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1c273f;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 500px;
+        }
+        h1 {
+            text-align: center;
+            color: #4a90e2;
+        }
+        label {
+            font-weight: bold;
+            margin-bottom: 8px;
+            display: block;
+            color: #555;
+        }
+        textarea {
+            width: 100%;
+            padding: 10px;
+            font-size: 14px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            box-sizing: border-box;
+            resize: vertical;
+        }
+        input[type="file"] {
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            padding: 10px;
+            border-radius: 4px;
+            width: 100%;
+            cursor: pointer;
+        }
+        button {
+            background-color: #4a90e2;
+            color: white;
+            padding: 12px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s ease;
+        }
+        button:hover {
+            background-color: #357ab7;
+        }
+        .tweets-list {
+            margin-top: 20px;
+        }
+        .tweet {
+            background-color: #f9f9f9;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+        .message {
+            margin-bottom: 15px;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .message.error {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        .message.success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Create a Tweet</h1>
+
+    <!-- Display error or success messages -->
+    {% if messages %}
+        <div>
+            {% for message in messages %}
+                <div class="message {% if message.tags %}{{ message.tags }}{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <label for="tweet_text">Tweet Text:</label>
+        <textarea id="tweet_text" name="tweet_text" rows="4" placeholder="What's on your mind?"></textarea>
+
+        <label for="tweet_file">Upload a File:</label>
+        <input type="file" id="tweet_file" name="tweet_file">
+
+        <button type="submit">Submit Tweet</button>
+    </form>
+
+    <div class="tweets-list">
+        <h2>Previous Tweets</h2>
+        {% for tweet in tweets %}
+            <div class="tweet">
+                <p>{{ tweet.text }}</p>
+                {% if tweet.file %}
+                    <p>File: <a href="{{ tweet.file.url }}" target="_blank">Download</a></p>
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+</body>
+</html>
